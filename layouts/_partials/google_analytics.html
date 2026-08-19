@@ -1,0 +1,21 @@
+{{- /* Google Analytics 4 (gtag.js). Overrides the theme's placeholder.
+      Set your ID under [services.googleAnalytics] in hugo.toml.
+      Respects Do Not Track; renders nothing while the placeholder is set. */ -}}
+{{- with site.Config.Services.GoogleAnalytics.ID }}
+{{- if and (ne . "") (not (hasPrefix . "G-XXXXXXXX")) }}
+<script>
+  (function () {
+    var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+    if (dnt === "1" || dnt === "yes") return;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', '{{ . }}', { anonymize_ip: true });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
+    document.head.appendChild(s);
+  })();
+</script>
+{{- end }}
+{{- end }}

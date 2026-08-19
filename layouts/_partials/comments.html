@@ -1,0 +1,49 @@
+{{- /* Giscus comments. Configured under [params.giscus] in hugo.toml.
+      Renders nothing until repoID / categoryID are filled (see README §Comments).
+      Theme follows the site's light/dark toggle via a postMessage sync. */ -}}
+{{- with site.Params.giscus }}
+{{- if and .repo .repoID .categoryID }}
+<script src="https://giscus.app/client.js"
+  data-repo="{{ .repo }}"
+  data-repo-id="{{ .repoID }}"
+  data-category="{{ .category }}"
+  data-category-id="{{ .categoryID }}"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="{{ cond (eq $.Lang "en") "en" "zh-CN" }}"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async>
+</script>
+<script>
+  (function () {
+    function currentTheme() {
+      return document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light';
+    }
+    function sendTheme() {
+      var iframe = document.querySelector('iframe.giscus-frame');
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(
+          { giscus: { setConfig: { theme: currentTheme() } } },
+          'https://giscus.app'
+        );
+      }
+    }
+    // Apply the current theme once Giscus signals it is ready
+    window.addEventListener('message', function (e) {
+      if (e.origin !== 'https://giscus.app') return;
+      if (e.data && e.data.giscus) sendTheme();
+    });
+    // Sync when the site theme toggle changes
+    new MutationObserver(sendTheme).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme']
+    });
+  })();
+</script>
+{{- end }}
+{{- end }}

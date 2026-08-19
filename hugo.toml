@@ -1,0 +1,149 @@
+# Hugo configuration for Jianhong's Notes
+# Docs: https://gohugo.io/documentation/
+# Theme: PaperMod (themes/PaperMod, git submodule)
+
+baseURL = "https://zengjianhong.github.io/"
+defaultContentLanguage = "zh"
+defaultContentLanguageInSubdir = false
+title = "Jianhong's Notes"
+theme = "PaperMod"
+enableRobotsTXT = true
+enableEmoji = true
+
+[pagination]
+  pageSize = 10
+
+# JSON output on home enables the client-side search index (Fuse.js)
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+# Keep a single taxonomy (tags) for a minimal site
+[taxonomies]
+  tag = "tags"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = false
+    noClasses = false # PaperMod ships its own chroma styles
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+# Google Analytics 4 - fill your Measurement ID (G-XXXXXXXXXX), see README
+[services.googleAnalytics]
+  ID = "G-XXXXXXXXXX"
+
+# Languages: Chinese at root "/", English at "/en/"
+[languages]
+  [languages.zh]
+    locale = "zh-cn"
+    label = "中文"
+    weight = 1
+    title = "Jianhong's Notes"
+    [languages.zh.params]
+      description = "记录技术与思考 · Notes on code and ideas"
+    [[languages.zh.menu.main]]
+      identifier = "posts"
+      name = "文章"
+      url = "posts/"
+      weight = 1
+    [[languages.zh.menu.main]]
+      identifier = "archives"
+      name = "归档"
+      url = "archives/"
+      weight = 2
+    [[languages.zh.menu.main]]
+      identifier = "tags"
+      name = "标签"
+      url = "tags/"
+      weight = 3
+    [[languages.zh.menu.main]]
+      identifier = "search"
+      name = "搜索"
+      url = "search/"
+      weight = 4
+    [[languages.zh.menu.main]]
+      identifier = "about"
+      name = "关于"
+      url = "about/"
+      weight = 5
+
+  [languages.en]
+    locale = "en"
+    label = "English"
+    weight = 2
+    title = "Jianhong's Notes"
+    [languages.en.params]
+      description = "Notes on code and ideas"
+    [[languages.en.menu.main]]
+      identifier = "posts"
+      name = "Posts"
+      url = "posts/"
+      weight = 1
+    [[languages.en.menu.main]]
+      identifier = "archives"
+      name = "Archives"
+      url = "archives/"
+      weight = 2
+    [[languages.en.menu.main]]
+      identifier = "tags"
+      name = "Tags"
+      url = "tags/"
+      weight = 3
+    [[languages.en.menu.main]]
+      identifier = "search"
+      name = "Search"
+      url = "search/"
+      weight = 4
+    [[languages.en.menu.main]]
+      identifier = "about"
+      name = "About"
+      url = "about/"
+      weight = 5
+
+[params]
+  author = "Jianhong"
+  # mainSections controls which sections the archive page lists
+  mainSections = ["posts"]
+  DateFormat = "2006-01-02"
+
+  # Theme: auto follows system, toggle lets the reader override
+  defaultTheme = "auto"
+  disableThemeToggle = false
+  disableLangToggle = false
+  displayFullLangName = false
+
+  # Home page profile block
+  [params.homeInfoParams]
+    Title = "Jianhong's Notes"
+    Content = "记录技术与思考 · Notes on code and ideas."
+
+  # Social icons: https://github.com/adityatelange/hugo-PaperMod/wiki/Icons
+  [[params.socialIcons]]
+    name = "github"
+    title = "GitHub"
+    url = "https://github.com/zengjianhong"
+
+  # Post page features
+  ShowReadingTime = true
+  ShowWordCount = false
+  ShowBreadCrumbs = false
+  ShowPostNavLinks = true
+  ShowShareButtons = false
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = true
+  comments = true
+
+  # Giscus comments - fill repoID / categoryID after setup, see README
+  [params.giscus]
+    repo = "zengjianhong/zengjianhong.github.io"
+    repoID = ""              # TODO: from https://giscus.app
+    category = "Announcements"
+    categoryID = ""          # TODO: from https://giscus.app
