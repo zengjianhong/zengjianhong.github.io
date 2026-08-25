@@ -144,6 +144,6 @@ enableEmoji = true
   # Giscus comments - fill repoID / categoryID after setup, see README
   [params.giscus]
     repo = "zengjianhong/zengjianhong.github.io"
-    repoID = ""              # TODO: from https://giscus.app
+    repoID = "MDEwOlJlcG9zaXRvcnkzNjg4NDg3Mzg="  # already fetched via GitHub API
     category = "Announcements"
     categoryID = ""          # TODO: from https://giscus.app
